@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>S7 - Taller: Formularios (Resuelto)</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:18px;background:#f7f7fb;color:#111}
+    .card{background:#fff;border-radius:8px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(20,20,50,.06)}
+    h1,h2{margin:0 0 10px}
+    label{display:block;margin-top:8px}
+    input,select,button{padding:8px;border-radius:6px;border:1px solid #ccc;margin-top:6px}
+    .out{white-space:pre-wrap;background:#f4f6fb;padding:10px;border-radius:6px;margin-top:10px}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <h1>Taller: Formularios (JavaScript)</h1>
+  <p>Mateo Piedra</p>
+
+  <div class="card">
+    <h2>1) Operaciones básicas entre dos números</h2>
+    <label>Número A<input id="opA" type="number" value="8"></label>
+    <label>Número B<input id="opB" type="number" value="3"></label>
+    <div class="row">
+      <button onclick="operacionesBasicas()">Calcular</button>
+    </div>
+    <div id="outOperaciones" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>2) Áreas - Cuadrado / Rectángulo / Triángulo / Círculo</h2>
+    <label>Tipo: <select id="areaTipo"><option value="cuadrado">Cuadrado</option><option value="rectangulo">Rectángulo</option><option value="triangulo">Triángulo</option><option value="circulo">Círculo</option></select></label>
+    <div id="areaInputs"></div>
+    <button onclick="calcularArea()">Calcular área</button>
+    <div id="outAreas" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>3) Promedio de 3 asignaturas y aprobación</h2>
+    <label>Inglés <input id="nIngles" type="number" step="0.01" value="8"></label>
+    <label>Matemática <input id="nMate" type="number" step="0.01" value="7"></label>
+    <label>Lengua <input id="nLengua" type="number" step="0.01" value="6.5"></label>
+    <button onclick="promedioYEstado()">Calcular promedio y estado</button>
+    <div id="outPromedio" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>4) Áreas y perímetros + hipotenusa (si triángulo)</h2>
+    <label>Tipo: <select id="perTipo"><option value="cuadrado">Cuadrado</option><option value="rectangulo">Rectángulo</option><option value="triangulo">Triángulo</option><option value="circulo">Círculo</option></select></label>
+    <div id="perInputs"></div>
+    <button onclick="areaPerimetro()">Calcular</button>
+    <div id="outPerimetro" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>5) Tabla de multiplicar</h2>
+    <label>Número <input id="tablaN" type="number" value="7"></label>
+    <button onclick="tablaMultiplicar()">Generar tabla</button>
+    <div id="outTabla" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>6) Mostrar un arreglo en pantalla</h2>
+    <button onclick="mostrarArreglo()">Mostrar arreglo ejemplo</button>
+    <div id="outArreglo" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>7) verificarPar()</h2>
+    <label>Número <input id="parNum" type="number" value="4"></label>
+    <button onclick="verificarPar()">Verificar par/impar</button>
+    <div id="outPar" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>8) Arreglo con 5 frutas (console)</h2>
+    <button onclick="frutasConsole()">Mostrar en consola</button>
+    <div id="outFrutas" class="out">(Abre la consola del navegador para ver la salida)</div>
+  </div>
+
+  <div class="card">
+    <h2>9) Arreglo con 5 números — suma total</h2>
+    <button onclick="sumaArreglo()">Sumar arreglo</button>
+    <div id="outSumaArr" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>10) Buscar estudiante en un arreglo</h2>
+    <div>Lista: <em id="listaEst">["Ana","Luis","María","Carlos","Sofía"]</em></div>
+    <label>Nombre a buscar <input id="buscarEst" type="text" value="María"></label>
+    <button onclick="buscarEstudiante()">Buscar</button>
+    <div id="outBuscar" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>11) Arreglo de números — cuál es el mayor</h2>
+    <button onclick="mayorEnArreglo()">Encontrar mayor</button>
+    <div id="outMayor" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>12) Mostrar arreglo en orden inverso</h2>
+    <button onclick="invertirArreglo()">Invertir y mostrar</button>
+    <div id="outInvertido" class="out"></div>
+  </div>
+
+<script>
+// ---------- 1) Operaciones básicas ----------
+function operacionesBasicas(){
+  const a = parseFloat(document.getElementById('opA').value);
+  const b = parseFloat(document.getElementById('opB').value);
+  if(isNaN(a)||isNaN(b)) return document.getElementById('outOperaciones').textContent='Ingresa números válidos';
+  const suma = a + b;
+  const resta = a - b;
+  const mult = a * b;
+  const div = b===0 ? '∞ (división por 0)' : a / b;
+  const mod = b===0 ? 'NaN' : a % b;
+  const pow = Math.pow(a, b);
+  document.getElementById('outOperaciones').textContent =
+    `A = ${a}\nB = ${b}\nSuma: ${suma}\nResta: ${resta}\nMultiplicación: ${mult}\nDivisión: ${div}\nMódulo: ${mod}\nPotencia (a^b): ${pow}`;
+}
+
+// ---------- 2) Áreas (inputs dinámicos) ----------
+const areaInputs = document.getElementById('areaInputs');
+const areaTipo = document.getElementById('areaTipo');
+areaTipo.addEventListener('change', renderAreaInputs);
+renderAreaInputs();
+function renderAreaInputs(){
+  const t = areaTipo.value;
+  let html = '';
+  if(t==='cuadrado') html = '<label>Lado <input id="ladoC" type="number" value="5"></label>';
+  if(t==='rectangulo') html = '<label>Base <input id="baseR" type="number" value="6"></label><label>Altura <input id="altR" type="number" value="3"></label>';
+  if(t==='triangulo') html = '<label>Base <input id="baseT" type="number" value="4"></label><label>Altura <input id="altT" type="number" value="3"></label>';
+  if(t==='circulo') html = '<label>Radio <input id="radio" type="number" value="3"></label>';
+  areaInputs.innerHTML = html;
+}
+function calcularArea(){
+  const t = areaTipo.value;
+  let area;
+  if(t==='cuadrado'){
+    const l = parseFloat(document.getElementById('ladoC').value);
+    area = l*l;
+  } else if(t==='rectangulo'){
+    const b = parseFloat(document.getElementById('baseR').value);
+    const h = parseFloat(document.getElementById('altR').value);
+    area = b*h;
+  } else if(t==='triangulo'){
+    const b = parseFloat(document.getElementById('baseT').value);
+    const h = parseFloat(document.getElementById('altT').value);
+    area = (b*h)/2;
+  } else {
+    const r = parseFloat(document.getElementById('radio').value);
+    area = Math.PI * r * r;
+  }
+  document.getElementById('outAreas').textContent = `Área (${t}): ${area}`;
+}
+
+// ---------- 3) Promedio y clasificación ----------
+function promedioYEstado(){
+  const ing = parseFloat(document.getElementById('nIngles').value);
+  const mat = parseFloat(document.getElementById('nMate').value);
+  const len = parseFloat(document.getElementById('nLengua').value);
+  if([ing,mat,len].some(v=>isNaN(v))) return document.getElementById('outPromedio').textContent='Ingresa las tres notas';
+  const prom = (ing+mat+len)/3;
+  const aprueba = prom >= 7;
+  let clasif;
+  if(prom===10) clasif = 'Satisfactorio (beca) y aprueba';
+  else if(prom>=8 && prom<=9.99) clasif = 'Muy buena, y aprueba';
+  else if(prom>=7 && prom<8) clasif = 'Buena, y aprueba';
+  else clasif = 'Regular y reprueba';
+  document.getElementById('outPromedio').textContent = `Notas: ${ing}, ${mat}, ${len}\nPromedio: ${prom.toFixed(2)}\nEstado: ${aprueba? 'Aprueba' : 'Reprueba'}\nClasificación: ${clasif}`;
+}
+
+// ---------- 4) Área + perímetro + hipotenusa ----------
+const perTipo = document.getElementById('perTipo');
+const perInputs = document.getElementById('perInputs');
+perTipo.addEventListener('change', renderPerInputs);
+renderPerInputs();
+function renderPerInputs(){
+  const t = perTipo.value;
+  let html = '';
+  if(t==='cuadrado') html = '<label>Lado <input id="ladoP" type="number" value="5"></label>';
+  if(t==='rectangulo') html = '<label>Base <input id="basePR" type="number" value="6"></label><label>Altura <input id="altPR" type="number" value="3"></label>';
+  if(t==='triangulo') html = '<label>Lado A <input id="ladoA" type="number" value="3"></label><label>Lado B <input id="ladoB" type="number" value="4"></label><label>Base (opcional) <input id="basePT" type="number" value="5"></label>';
+  if(t==='circulo') html = '<label>Radio <input id="radioP" type="number" value="3"></label>';
+  perInputs.innerHTML = html;
+}
+function areaPerimetro(){
+  const t = perTipo.value;
+  let area, perim, hipotenusa;
+  if(t==='cuadrado'){
+    const l = parseFloat(document.getElementById('ladoP').value);
+    area = l*l; perim = 4*l;
+  } else if(t==='rectangulo'){
+    const b = parseFloat(document.getElementById('basePR').value);
+    const h = parseFloat(document.getElementById('altPR').value);
+    area = b*h; perim = 2*(b+h);
+  } else if(t==='triangulo'){
+    const a = parseFloat(document.getElementById('ladoA').value);
+    const b = parseFloat(document.getElementById('ladoB').value);
+    const base = parseFloat(document.getElementById('basePT').value) || 0;
+    area = (base * b)/2; // asume base y altura b
+    perim = a + b + base;
+    hipotenusa = Math.sqrt(a*a + b*b);
+  } else {
+    const r = parseFloat(document.getElementById('radioP').value);
+    area = Math.PI * r * r; perim = 2 * Math.PI * r;
+  }
+  let out = `Tipo: ${t}\nÁrea: ${area}\nPerímetro: ${perim}`;
+  if(hipotenusa!==undefined) out += `\nHipotenusa (si se consideran lados A y B como catetos): ${hipotenusa}`;
+  document.getElementById('outPerimetro').textContent = out;
+}
+
+// ---------- 5) Tabla de multiplicar ----------
+function tablaMultiplicar(){
+  const n = parseInt(document.getElementById('tablaN').value,10);
+  if(isNaN(n)) return document.getElementById('outTabla').textContent='Ingresa un número';
+  let s = '';
+  for(let i=1;i<=12;i++) s += `${n} x ${i} = ${n*i}\n`;
+  document.getElementById('outTabla').textContent = s;
+}
+
+// ---------- 6) Mostrar arreglo ----------
+function mostrarArreglo(){
+  const arr = [1,2,3,4,5];
+  document.getElementById('outArreglo').textContent = 'Arreglo: [' + arr.join(', ') + ']';
+}
+
+// ---------- 7) verificarPar ----------
+function verificarPar(){
+  const n = parseInt(document.getElementById('parNum').value,10);
+  if(isNaN(n)) return document.getElementById('outPar').textContent='Ingresa un número';
+  const esPar = (n % 2) === 0;
+  document.getElementById('outPar').textContent = esPar ? `${n} es PAR` : `${n} es IMPAR`;
+}
+
+// ---------- 8) Frutas en consola ----------
+function frutasConsole(){
+  const frutas = ['Manzana','Banana','Naranja','Pera','Mango'];
+  console.log('Arreglo de frutas:');
+  frutas.forEach((f,i)=>console.log(`${i+1}. ${f}`));
+  document.getElementById('outFrutas').textContent = 'Se imprimió el arreglo de frutas en la consola del navegador.';
+}
+
+// ---------- 9) Sumar arreglo de 5 números ----------
+function sumaArreglo(){
+  const nums = [3,7,1,9,4];
+  const total = nums.reduce((a,b)=>a+b,0);
+  document.getElementById('outSumaArr').textContent = `Arreglo: [${nums.join(', ')}]\nSuma total: ${total}`;
+}
+
+// ---------- 10) Buscar estudiante ----------
+const estudiantes = ['Ana','Luis','María','Carlos','Sofía'];
+function buscarEstudiante(){
+  const nombre = document.getElementById('buscarEst').value.trim();
+  if(!nombre) return document.getElementById('outBuscar').textContent='Ingresa un nombre';
+  const index = estudiantes.findIndex(e => e.toLowerCase()===nombre.toLowerCase());
+  document.getElementById('outBuscar').textContent = index>=0 ? `${nombre} está en la lista (posición ${index})` : `${nombre} NO está en la lista`;
+}
+
+// ---------- 11) Mayor en arreglo ----------
+function mayorEnArreglo(){
+  const nums = [12,45,3,78,34,99,23];
+  const mayor = Math.max(...nums);
+  document.getElementById('outMayor').textContent = `Arreglo: [${nums.join(', ')}]\nMayor: ${mayor}`;
+}
+
+// ---------- 12) Invertir arreglo ----------
+function invertirArreglo(){
+  const nums = [10,20,30,40,50];
+  const inv = [...nums].reverse();
+  document.getElementById('outInvertido').textContent = `Original: [${nums.join(', ')}]\nInvertido: [${inv.join(', ')}]`;
+}
+
+</script>
+</body>
+</html>
